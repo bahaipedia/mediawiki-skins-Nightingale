@@ -1475,8 +1475,21 @@ html.nightingale-dark-mode {
     }
 
     /* Extension:Echo (Notifications Popup & Special:Notifications) */
-    .mw-echo-notifications-badge.mw-echo-notifications-badge-all-read {
-        filter: invert(1) brightness(0.6) !important;
+    .mw-echo-notifications-badge {
+        filter: invert(1) !important;
+
+        &::after {
+            filter: invert(1) !important;
+            border-color: @background-color-header !important;
+        }
+
+        &.mw-echo-notifications-badge-all-read {
+            filter: invert(1) brightness(0.6) !important;
+
+            &::after {
+                filter: none !important;
+            }
+        }
     }
 
     /* Notification Items (Read, Unread, Empty Placeholder & Text) */
