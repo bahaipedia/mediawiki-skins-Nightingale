@@ -249,6 +249,33 @@
 				font-size: 0.9rem;
 			}
 
+			.mw-companion-favicon {
+				display: inline-block;
+				width: 18px;
+				height: 18px;
+				flex-shrink: 0;
+				background-size: contain;
+				background-repeat: no-repeat;
+				background-position: center;
+			}
+
+			.mw-companion-meta {
+				font-size: 0.82rem;
+				color: @color-base;
+				opacity: 0.72;
+				margin-bottom: 0.25rem;
+			}
+
+			.mw-companion-card {
+				.iw-result__header a {
+					color: @color-text-main;
+				}
+
+				.iw-result__content {
+					margin-bottom: 0.65rem;
+				}
+			}
+
 			@media ( min-width: @min-width-breakpoint-tablet ) {
 				display: grid;
 				grid-template-columns: minmax( 0, 1fr ) 300px;
