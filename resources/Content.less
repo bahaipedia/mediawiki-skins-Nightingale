@@ -1235,6 +1235,10 @@ html.nightingale-dark-mode {
         color: @color-text-main !important;
         border-color: @border-color-ui-widget !important;
 
+        .cdx-button__icon {
+            background-color: @color-text-main !important;
+        }
+
         &:hover {
             background-color: @background-color-hover !important;
             color: @color-text-main !important;
@@ -1260,11 +1264,31 @@ html.nightingale-dark-mode {
             color: @color-btn-text !important;
             border-color: @background-color-btn-save !important;
 
+            .cdx-button__icon {
+                background-color: @color-btn-text !important;
+            }
+
             &:hover {
                 background-color: @background-color-btn-save !important;
                 color: @color-btn-text !important;
                 border-color: @color-link !important;
             }
+        }
+    }
+
+    /* Disabled Codex Buttons (e.g., inactive pager arrows) */
+    .cdx-button:disabled,
+    .cdx-button.cdx-button--fake-button--disabled {
+        color: @color-gutter-text !important;
+
+        &.cdx-button--weight-quiet {
+            background-color: transparent !important;
+            border-color: transparent !important;
+        }
+
+        .cdx-button__icon {
+            background-color: @color-gutter-text !important;
+            opacity: 0.45 !important;
         }
     }
 
