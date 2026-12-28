@@ -72,7 +72,7 @@
                             if (!data || !Array.isArray(data.results) || !data.results.length) { return; }
 
                             var $qCard = $('<li>', { 'class': 'iw-resultset mw-companion-card mw-companion-card--quest' })
-                                .append(mkHeader('bahai.quest', 'https://bahai.quest', 'https://bahai.quest/favicon.ico'));
+                                .append(mkHeader('bahai.quest', 'https://bahai.quest', 'https://bahai.quest/favicon.png'));
 
                             data.results.slice(0, 2).forEach(function (item) {
                                 if (!item || !item.display_word || !item.url) { return; }
@@ -89,11 +89,6 @@
                                 $qCard.append($entry);
                             });
 
-                            $qCard.append(
-                                $('<div>', { 'class': 'iw-result__footer' }).append(
-                                    $('<a>', { href: 'https://bahai.quest', target: '_blank', rel: 'noopener', text: 'Explore the concordance' })
-                                )
-                            );
                             $chatCard.after($qCard);
                         })
                         .catch(function () { if (timer) { clearTimeout(timer); } });
