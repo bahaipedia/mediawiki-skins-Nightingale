@@ -38,3 +38,260 @@
 		display: none;
 	}
 }
+
+/* ==========================================================================
+   Special:Search Results Page Layout
+   ========================================================================== */
+
+.mw-special-Search {
+	.firstHeading {
+		display: block;
+		border-bottom: 1px solid @border-color-base;
+		padding-bottom: 0.35rem;
+		margin: 0 0 1.25rem;
+	}
+
+	#mw-content-text {
+		/* 1. Top Search Form, Results Count & AdvancedSearch */
+		.mw-search-form-wrapper {
+			margin-bottom: 1.25rem;
+		}
+
+		#mw-search-top-table {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem 1.25rem;
+
+			div.oo-ui-actionFieldLayout {
+				float: none;
+				flex: 1 1 28rem;
+				width: auto;
+				max-width: none;
+				margin: 0;
+			}
+
+			.results-info {
+				float: none;
+				flex: 0 0 auto;
+				padding: 0;
+				margin: 0;
+				color: @color-base;
+				opacity: 0.75;
+				font-size: 0.9rem;
+				white-space: nowrap;
+			}
+		}
+
+		.mw-search-profile-tabs,
+		.mw-advancedSearch-container,
+		.mw-advancedSearch-expandablePane,
+		.mw-advancedSearch-fieldContainer,
+		.mw-advancedSearch-namespace-selection {
+			max-width: none;
+			width: 100%;
+			box-sizing: border-box;
+		}
+
+		.mw-advancedSearch-container {
+			margin-top: 0.75rem;
+		}
+
+		.searchdidyoumean {
+			font-size: 1rem;
+			margin: 0.75rem 0 0.5rem;
+		}
+
+		.mw-search-results-info {
+			float: none;
+			width: 100%;
+			margin-bottom: 0.5rem;
+
+			p {
+				margin: 0.25rem 0 0.5rem;
+			}
+
+			&:empty {
+				display: none;
+			}
+		}
+
+		/* 2. Codex Pager Bars (Top & Bottom) */
+		.mw-search-pager-top,
+		.mw-search-pager-bottom {
+			.cdx-table-pager {
+				padding: 0.65rem 0;
+				border-top: 1px solid @border-color-base;
+				border-bottom: 1px solid @border-color-base;
+			}
+		}
+
+		.mw-search-pager-top {
+			margin: 0.75rem 0 1.25rem;
+		}
+
+		.mw-search-pager-bottom {
+			margin: 1.5rem 0 0.5rem;
+		}
+
+		/* 3. Main Results Container & Items */
+		.mw-search-results-container {
+			float: none;
+			width: 100%;
+			max-width: 56rem;
+		}
+
+		.mw-search-results {
+			margin: 0;
+			padding: 0;
+
+			li.mw-search-result {
+				list-style: none;
+				margin: 0 0 1.15rem;
+				padding: 0 0 1.15rem;
+				border-bottom: 1px solid @border-color-base;
+
+				&:last-child {
+					border-bottom: 0;
+					margin-bottom: 0;
+					padding-bottom: 0;
+				}
+			}
+
+			.mw-search-result-heading {
+				margin-bottom: 0.2rem;
+				line-height: 1.35;
+
+				a {
+					font-size: 1.1rem;
+					font-weight: 500;
+				}
+			}
+
+			.searchresult {
+				margin: 0.2rem 0 0.35rem;
+				line-height: 1.5;
+			}
+
+			.searchmatch {
+				color: @color-text-main;
+				font-weight: 700;
+			}
+
+			.mw-search-result-data {
+				color: @color-base;
+				opacity: 0.72;
+				font-size: 0.85rem;
+			}
+		}
+
+		/* 4. Two-Column Grid when Interwiki Results Exist */
+		.searchresults.mw-searchresults-has-iw {
+			.mw-search-results-container {
+				max-width: none;
+			}
+
+			#mw-interwiki-results {
+				display: block;
+				width: 100%;
+				margin: 1.5rem 0 0;
+			}
+
+			.iw-results {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+
+			.iw-resultset {
+				float: none;
+				width: 100%;
+				box-sizing: border-box;
+				background: @background-color-ui-subtle;
+				border: 1px solid @border-color-base;
+				border-radius: 8px;
+				padding: 1rem 1.15rem;
+				margin: 0 0 1.25rem;
+
+				&:last-child {
+					margin-bottom: 0;
+				}
+			}
+
+			.iw-result__header {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				font-size: 1.05rem;
+				font-weight: 600;
+				border-top: 0;
+				border-bottom: 1px solid @border-color-base;
+				padding: 0 0 0.6rem;
+				margin: 0 0 0.85rem;
+
+				.oo-ui-iconElement-icon {
+					margin-right: 0;
+					filter: none;
+				}
+			}
+
+			.iw-result__content {
+				margin-bottom: 0.9rem;
+				font-size: 0.92rem;
+				line-height: 1.45;
+			}
+
+			.iw-result__title {
+				font-size: 1rem;
+				margin-bottom: 0.15rem;
+			}
+
+			.iw-result__footer {
+				margin-top: 0.75rem;
+				padding-top: 0.6rem;
+				border-top: 1px solid @border-color-base;
+				font-size: 0.9rem;
+			}
+
+			@media only screen and ( min-width: @min-width-breakpoint-tablet ) {
+				display: grid;
+				grid-template-columns: minmax( 0, 1fr ) 300px;
+				grid-template-rows: auto auto 1fr auto;
+				column-gap: 2.25rem;
+				align-items: start;
+
+				> .mw-search-visualclear {
+					display: none;
+				}
+
+				> .mw-search-results-info {
+					grid-column: 1 / -1;
+					grid-row: 1;
+				}
+
+				> .mw-search-pager-top {
+					grid-column: 1;
+					grid-row: 2;
+				}
+
+				> .mw-search-results-container {
+					grid-column: 1;
+					grid-row: 3;
+				}
+
+				> .mw-search-pager-bottom {
+					grid-column: 1;
+					grid-row: 4;
+				}
+
+				> #mw-interwiki-results {
+					grid-column: 2;
+					grid-row: 2 / span 3;
+					width: auto;
+					margin: 0.75rem 0 0;
+				}
+			}
+		}
+	}
+}
