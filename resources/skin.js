@@ -61,11 +61,12 @@
                 );
                 $iwList.prepend($chatCard);
 
-                // 2. bahai.quest live concordance card (clean 1-2 word queries only)
-                if (window.fetch && /^[A-Za-z\u00C0-\u00FF'\-]{2,32}(?:\s+[A-Za-z\u00C0-\u00FF'\-]{2,32})?$/.test(term)) {
+                // 2. bahai.quest live concordance card (clean 1-4 word queries & quoted phrases)
+                var questTerm = $.trim(term.replace(/^["'\u201C\u201D]+|["'\u201C\u201D]+$/g, ''));
+                if (window.fetch && /^[A-Za-z\u00C0-\u00FF'\-]{2,32}(?:\s+[A-Za-z\u00C0-\u00FF'\-]{1,32}){0,3}$/.test(questTerm)) {
                     var ctrl = window.AbortController ? new AbortController() : null;
                     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
-                    fetch('https://bahai.quest/api/v1/interwiki-search?q=' + encodeURIComponent(term) + '&limit=2', ctrl ? { signal: ctrl.signal } : {})
+                    fetch('https://bahai.quest/api/v1/interwiki-search?q=' + encodeURIComponent(questTerm) + '&limit=2', ctrl ? { signal: ctrl.signal } : {})
                         .then(function (r) { return r.ok ? r.json() : null; })
                         .then(function (data) {
                             if (timer) { clearTimeout(timer); }
